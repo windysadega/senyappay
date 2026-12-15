@@ -1,0 +1,7 @@
+{
+  "network": "BNB Chain Testnet",
+  "chainId": 97,
+  "pool": "0xFb888aB56AA9ba8E030bba8d324855b243D7715d",
+  "denomination": "0.01 tBNB",
+  "explorer": "https://testnet.bscscan.com/address/0xFb888aB56AA9ba8E030bba8d324855b243D7715d"
+}

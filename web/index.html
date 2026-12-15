@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SenyapPay — Private payments on BNB Chain</title>
+<style>body{font-family:system-ui;background:#0b0e11;color:#eaecef;margin:0}main{max-width:860px;margin:auto;padding:48px 20px}h1{font-size:52px;margin:0}.y{color:#f0b90b}.card{background:#161a1e;border:1px solid #2b3139;border-radius:16px;padding:24px;margin:20px 0}button{background:#f0b90b;border:0;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}input{width:100%;padding:12px;border-radius:10px;border:1px solid #2b3139;background:#0b0e11;color:#fff;box-sizing:border-box;margin:8px 0}code{word-break:break-all;color:#f0b90b}small{color:#848e9c}</style></head>
+<body><main><p class="y">BNB CHAIN PRIVACY HACKATHON · PRIVACY POOLS TRACK</p><h1>Senyap<span class="y">Pay</span></h1>
+<p>Pay quietly. Deposit a fixed <b>0.01 tBNB</b> with a secret note, withdraw later to a fresh address. The recipient never needs a funding trail from you — anyone can relay the withdrawal.</p>
+<div class="card"><h2>1 · Create a private note</h2><p>Your secret is generated locally in this browser and never uploaded. Save the note file — it is the only way to withdraw.</p>
+<button onclick="makeNote()">Generate note</button><button onclick="downloadNote()">Download note</button><p><code id="commitment"></code></p></div>
+<div class="card"><h2>2 · Deposit (BSC Testnet)</h2><button onclick="connect()">Connect wallet</button><button onclick="deposit()">Deposit 0.01 tBNB</button><p id="status"></p>
+<p><small>Pool: <code>0xFb888aB56AA9ba8E030bba8d324855b243D7715d</code> · Chain 97</small></p></div>
+<div class="card"><h2>3 · Withdraw to a fresh address</h2><input id="recipient" placeholder="Fresh recipient address 0x...">
+<button onclick="withdraw()">Withdraw with note</button><p><small>Double-spend is blocked on-chain by nullifier hashes. Fixed denomination = every deposit looks the same.</small></p></div>
+<div class="card"><h2>How it works</h2><p>commitment = keccak256(secret, nullifier) → deposit fixed amount → later reveal note → pool pays recipient, nullifier burned. Roadmap: Circom ZK proofs so the commitment is never linked, multi-denomination pools, relayer network, BEP-20 stablecoin pools.</p></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6/dist/ethers.umd.min.js"></script>
+<script>
+const POOL='0xFb888aB56AA9ba8E030bba8d324855b243D7715d';
+const ABI=['function deposit(bytes32) payable','function withdraw(bytes32,bytes32,address)'];
+let note=null,signer=null;
+const $=id=>document.getElementById(id);
+function makeNote(){note={secret:ethers.hexlify(ethers.randomBytes(32)),nullifier:ethers.hexlify(ethers.randomBytes(32))};
+note.commitment=ethers.solidityPackedKeccak256(['bytes32','bytes32'],[note.secret,note.nullifier]);
+$('commitment').textContent='Commitment: '+note.commitment;}
+function downloadNote(){if(!note)return alert('Generate a note first');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(note,null,2)],{type:'application/json'}));a.download='senyappay-note.json';a.click();}
+async function connect(){const p=new ethers.BrowserProvider(window.ethereum);await p.send('wallet_switchEthereumChain',[{chainId:'0x61'}]);signer=await p.getSigner();$('status').textContent='Connected: '+await signer.getAddress();}
+async function deposit(){if(!note||!signer)return alert('Generate note + connect first');const c=new ethers.Contract(POOL,ABI,signer);const tx=await c.deposit(note.commitment,{value:ethers.parseEther('0.01')});$('status').textContent='Deposit tx: '+tx.hash;await tx.wait();$('status').textContent='Deposited ✓ '+tx.hash;}
+async function withdraw(){if(!note||!signer)return alert('Load note + connect relayer wallet');const c=new ethers.Contract(POOL,ABI,signer);const tx=await c.withdraw(note.secret,note.nullifier,$('recipient').value);$('status').textContent='Withdraw tx: '+tx.hash;await tx.wait();$('status').textContent='Withdrawn ✓ '+tx.hash;}
+</script></body></html>

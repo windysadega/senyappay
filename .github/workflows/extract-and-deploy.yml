@@ -24,6 +24,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [ ! -f senyappay.zip ] && [ ! -d web ]; then
+            curl -fL -o senyappay.zip https://github.com/windysadega/senyappay/releases/download/v0.1.0/senyappay.zip
+          fi
           if [ -f senyappay.zip ]; then
             rm -rf /tmp/extract && mkdir -p /tmp/extract
             unzip -q -o senyappay.zip -d /tmp/extract

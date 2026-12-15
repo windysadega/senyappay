@@ -14,3 +14,10 @@ Live on BSC testnet for the BNB Privacy Hackathon. Repo + demo below 👇
 
 ## Video pitch script (45s)
 SenyapPay. Pay quietly on BNB Chain. Every on-chain payment today links your wallet to your recipient forever. SenyapPay breaks that link: deposit a fixed amount with a secret note generated in your browser, withdraw later to a fresh address — anyone can relay it, so the recipient needs no gas and no funding trail. Fixed denomination means every payment looks the same. Live on BSC testnet, double-spend blocked by nullifiers. Next: zero-knowledge proofs, stablecoin pools, relayer network. SenyapPay — privacy is a feature, not a crime.
+
+## Submission links
+- Codebase: https://github.com/windysadega/senyappay
+- Website: https://windysadega.github.io/senyappay/
+- X post: https://x.com/alfiandra_putra/status/2132873399454278101
+- Video pitch: https://github.com/windysadega/senyappay/releases/download/v0.1.0/senyappay-pitch.mp4
+- HackQuest project: https://www.hackquest.io/projects/SenyapPay

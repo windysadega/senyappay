@@ -21,3 +21,4 @@ SenyapPay. Pay quietly on BNB Chain. Every on-chain payment today links your wal
 - X post: https://x.com/alfiandra_putra/status/2132873399454278101
 - Video pitch: https://github.com/windysadega/senyappay/releases/download/v0.1.0/senyappay-pitch.mp4
 - HackQuest project: https://www.hackquest.io/projects/SenyapPay
+- YouTube: https://youtu.be/qaaT6bHzK44
